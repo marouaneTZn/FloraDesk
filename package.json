@@ -1,0 +1,24 @@
+{
+  "name": "floradesk",
+  "version": "1.0.0",
+  "description": "La pépinière FloraDesk, spécialisée dans la culture de plantes ornementales, aromatiques et fruitières, souhaite digitaliser la gestion de son inventaire quotidien.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marouaneTZn/FloraDesk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marouaneTZn/FloraDesk/issues"
+  },
+  "homepage": "https://github.com/marouaneTZn/FloraDesk#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
