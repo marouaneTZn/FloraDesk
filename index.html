@@ -93,7 +93,160 @@
                     🌱 Plant advice: The weather is mild today.
                     Remember to check your plants' watering needs.
                 </p>
+            </section>
 
+            <section class="mt-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+
+                    <input
+                        type="search"
+                        placeholder="Search plants..."
+                        aria-label="Search plants"
+                        class="border border-gray-300 rounded-lg px-4 py-3 w-full"
+                    >
+
+                    <select
+                        aria-label="Filter by category"
+                        class="border border-gray-300 rounded-lg px-4 py-3 bg-white"
+                    >
+                        <option>All Categories</option>
+                        <option>Aromatique</option>
+                        <option>Plante d'intérieur</option>
+                        <option>Arbre fruitier</option>
+                        <option>Succulente</option>
+                    </select>
+
+                    <select
+                        aria-label="Sort plants"
+                        class="border border-gray-300 rounded-lg px-4 py-3 bg-white"
+                    >
+                        <option>Sort by</option>
+                        <option>Name (A-Z)</option>
+                        <option>Name (Z-A)</option>
+                        <option>Price (Low to High)</option>
+                        <option>Price (High to Low)</option>
+                        <option>Stock Quantity</option>
+                    </select>
+
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    
+                    
+                    <article class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1628557044797-f21a177c37ec?w=500"
+                            alt="Green mint plant"
+                            class="w-full h-44 object-cover"
+                        >
+                        <div class="p-4">
+
+                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                        Aromatique
+                        </span>
+
+                        <h3 class="font-bold text-lg mt-3">Menthe Verte</h3>
+
+                        <p class="text-sm text-gray-500 italic">
+                        Mentha spicata
+                        </p>
+
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm">Stock: 46</span>
+                            <span class="font-bold">15 DH</span>
+                        </div>
+
+                        <div class="flex gap-2 mt-4">
+                            <button class="flex-1 border border-green-700 text-green-700 py-2 rounded-lg">
+                                Edit
+                            </button>
+
+                            <button class="flex-1 border border-red-500 text-red-500 py-2 rounded-lg">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=500"
+                        alt="Indoor green plant"
+                        class="w-full h-44 object-cover"
+                    >
+
+                    <div class="p-4">
+
+                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">
+                            Plante d'intérieur
+                        </span>
+
+                        <h3 class="font-bold text-lg mt-3">Monstera</h3>
+
+                        <p class="text-sm text-gray-500 italic">Monstera deliciosa</p>
+
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm">Stock: 12</span>
+                            <span class="font-bold">120 DH</span>
+                        </div>
+
+                        <div class="flex gap-2 mt-4">
+                            <button class="flex-1 border border-green-700 text-green-700 py-2 rounded-lg">
+                                Edit
+                            </button>
+
+                            <button class="flex-1 border border-red-500 text-red-500 py-2 rounded-lg">
+                                Delete
+                            </button>
+                        </div>
+
+                    </div>
+                </article>
+
+
+                <article class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=500"
+                        alt="Succulent plant"
+                        class="w-full h-44 object-cover"
+                    >
+
+                    <div class="p-4">
+
+                        <span class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">
+                        Succulente
+                        </span>
+
+                        <h3 class="font-bold text-lg mt-3">Aloe Vera</h3>
+
+                        <p class="text-sm text-gray-500 italic">Aloe barbadensis</p>
+
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-sm">Stock: 4</span>
+                            <span class="font-bold">35 DH</span>
+                        </div>
+
+                        <p class="text-xs text-red-600 font-semibold mt-2">
+                        ⚠️ Critical Stock
+                        </p>
+
+                        <div class="flex gap-2 mt-4">
+                            <button class="flex-1 border border-green-700 text-green-700 py-2 rounded-lg">
+                                Edit
+                            </button>
+
+                            <button class="flex-1 border border-red-500 text-red-500 py-2 rounded-lg">
+                                Delete
+                            </button>
+                        </div>
+
+                    </div>
+                </article>
+                    
+                </div>
             </section>
         </main>
 
