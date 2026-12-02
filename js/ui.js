@@ -1,5 +1,27 @@
 const cardsContainer = document.getElementById('plants_container')
+const addPlantBtn = document.getElementById('open_plant_modal')
+const plantModal = document.getElementById('plant_modal')
+const close_plant_modal = document.getElementById('close_plant_modal')
 
+//hado l modals infos =>>
+
+
+
+close_plant_modal.addEventListener('click', () => {
+    plantModal.classList.add("hidden")
+    plantModal.classList.remove("flex")
+})
+
+addPlantBtn.addEventListener('click', () => {
+    plantModal.classList.remove("hidden")
+    plantModal.classList.add('flex')
+
+
+})
+
+export function getPlantFormData(){
+
+}
 
 export function renderPlants(plants){
     
