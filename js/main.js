@@ -1,3 +1,8 @@
 import {request} from './plantsService.js'
+import {renderPlants} from './ui.js'
 
-console.log(await request())
+const data = await request();
+
+
+
+renderPlants(data.plants)
