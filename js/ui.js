@@ -1,9 +1,10 @@
+import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
+
+
 const cardsContainer = document.getElementById('plants_container')
 const addPlantBtn = document.getElementById('open_plant_modal')
 const plantModal = document.getElementById('plant_modal')
 const close_plant_modal = document.getElementById('close_plant_modal')
-
-import {nameValidation, quantityValidation} from './validation.js'
 
 //hado l modals infos =>>
 
@@ -31,7 +32,18 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 export function getPlantFormData(){
-    
+
+    const imageIsValid = imageValidation(image.value)
+    if(!imageIsValid){
+        return null
+    }
+
+    const isPriceValid = priceValidation(price.value)
+    if(!isPriceValid){
+        return null;
+    }
+
+
     const isNameValid = nameValidation(plantName.value)
     if(!isNameValid){
         return null;
@@ -57,20 +69,18 @@ export function getPlantFormData(){
 
     return newPlant
 }
-console.log(getPlantFormData());
-console.log(document.getElementById('plant_name').value);
 
 export function renderPlants(plants){
     
     plants.forEach((plant) => {
         const card = document.createElement('article')
-        card.classList.add("bg-white", "p-2", "border", "border-gray-200", "rounded-xl", "overflow-hidden")
+        card.classList.add("bg-white", "p-2", "border", "hover:scale-105", "border-gray-200", "transition", "shadow-xl", "rounded-xl", "overflow-hidden","hover:scale-110")
 
 
         const image = document.createElement('img')
         image.alt = "Plant";
         image.src = plant.image
-        image.classList.add("w-full", "h-44", "rounded-lg", "mb-3", "object-cover")
+        image.classList.add("w-full", "h-44", "rounded-lg", "mb-3", "object-cover", "shadow-xl", "transition", "hover:scale-105")
 
         const span = document.createElement('span')
         span.textContent = plant.category
