@@ -5,6 +5,14 @@ const close_plant_modal = document.getElementById('close_plant_modal')
 
 //hado l modals infos =>>
 
+const plantName = document.getElementById('plant_name')
+const scientificName = document.getElementById('scientific_name')
+const category = document.getElementById('plant_category')
+const exposition = document.getElementById('plant_exposition')
+const watering = document.getElementById('plant_watering')
+const quantity = document.getElementById('plant_quantity')
+const price = document.getElementById('plant_price')
+const image = document.getElementById('plant_image')
 
 
 close_plant_modal.addEventListener('click', () => {
@@ -20,8 +28,22 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 export function getPlantFormData(){
+    const newPlant = {
+        id: crypto.randomUUID(),
+        name: plantName.value,
+        scientificName: scientificName.value,
+        category: category.value,
+        exposition: exposition.value,
+        watering: watering.value,
+        quantity: Number(quantity.value),
+        price: Number(price.value),
+        image: image.value
+    }
 
+    return newPlant
 }
+console.log(getPlantFormData());
+console.log(document.getElementById('plant_name').value);
 
 export function renderPlants(plants){
     
