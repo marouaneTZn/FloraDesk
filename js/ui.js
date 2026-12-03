@@ -3,6 +3,8 @@ const addPlantBtn = document.getElementById('open_plant_modal')
 const plantModal = document.getElementById('plant_modal')
 const close_plant_modal = document.getElementById('close_plant_modal')
 
+import {nameValidation} from './validation.js'
+
 //hado l modals infos =>>
 
 const plantName = document.getElementById('plant_name')
@@ -21,6 +23,7 @@ close_plant_modal.addEventListener('click', () => {
 })
 
 addPlantBtn.addEventListener('click', () => {
+    
     plantModal.classList.remove("hidden")
     plantModal.classList.add('flex')
 
@@ -28,9 +31,13 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 export function getPlantFormData(){
+    const isNameValid = nameValidation(plantName.value)
+    if(!isNameValid){
+        return null
+    }
     const newPlant = {
         id: crypto.randomUUID(),
-        name: plantName.value,
+        name: plantName.value ,
         scientificName: scientificName.value,
         category: category.value,
         exposition: exposition.value,
