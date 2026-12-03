@@ -3,7 +3,7 @@ const addPlantBtn = document.getElementById('open_plant_modal')
 const plantModal = document.getElementById('plant_modal')
 const close_plant_modal = document.getElementById('close_plant_modal')
 
-import {nameValidation} from './validation.js'
+import {nameValidation, quantityValidation} from './validation.js'
 
 //hado l modals infos =>>
 
@@ -31,10 +31,18 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 export function getPlantFormData(){
+    
     const isNameValid = nameValidation(plantName.value)
     if(!isNameValid){
-        return null
+        return null;
     }
+
+    const isQuantityValid = quantityValidation(quantity.value)
+    if(!isQuantityValid){
+        return null;
+    }
+    
+
     const newPlant = {
         id: crypto.randomUUID(),
         name: plantName.value ,

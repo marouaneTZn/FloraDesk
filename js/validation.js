@@ -1,5 +1,23 @@
 const validaNameError = document.getElementById("nameErrorMessage")
+const validQuantityError = document.getElementById("quantityErrorMessage")
 
+
+export function quantityValidation(quantity){
+   console.log(quantity);
+   
+    let quantityRegex = /^\d+$/;
+
+    if (!quantityRegex.test(quantity) || quantity < 0){
+        validQuantityError.classList.remove("hidden")
+        console.log(quantity);
+        
+        return false
+    }
+    else{
+        validQuantityError.classList.add("hidden")
+    }
+    return true
+}
 
 
 export function nameValidation(name){
@@ -15,3 +33,5 @@ export function nameValidation(name){
     }
     return true;
 }
+
+
