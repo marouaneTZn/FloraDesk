@@ -96,6 +96,7 @@ export function renderPlants(plants){
 
         const div1 = document.createElement('div')
         div1.classList.add("flex", "justify-between", "items-center", "mt-4")
+        
         const span2 = document.createElement('span')
         span2.textContent = "Stock:  " + plant.quantity
         span2.classList.add("text-sm")
@@ -108,12 +109,15 @@ export function renderPlants(plants){
 
         const div2 = document.createElement('div')
         div2.classList.add("flex", "gap-2", "mt-4")
+        
         const btn1 = document.createElement('button')
         btn1.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
         btn1.textContent = "Edit"
+
         const btn2 = document.createElement('button')
         btn2.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
         btn2.textContent = "Delete"
+        btn1.dataset.id = plant.id
 
         div2.append(btn1, btn2)
 
