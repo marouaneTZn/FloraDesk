@@ -17,6 +17,7 @@ const quantity = document.getElementById('plant_quantity')
 const price = document.getElementById('plant_price')
 const image = document.getElementById('plant_image')
 
+let selectedPlantId = null
 
 close_plant_modal.addEventListener('click', () => {
     plantModal.classList.add("hidden")
@@ -113,6 +114,11 @@ export function renderPlants(plants){
         const btn1 = document.createElement('button')
         btn1.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
         btn1.textContent = "Edit"  
+        btn1.addEventListener("click", () => {
+            editPlant(plant.id, plants)
+        })
+
+
         const btn2 = document.createElement('button')
         btn2.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
         btn2.textContent = "Delete"
@@ -123,3 +129,38 @@ export function renderPlants(plants){
         cardsContainer.appendChild(card)
     })
 }
+
+
+ function editPlant(id, plants){
+    selectedPlantId = id
+    
+    const selectedPlant = plants.find(plant => plant.id === id)
+
+
+    plantName.value = selectedPlant.name
+    scientificName.value = selectedPlant.scientificName
+    category.value = selectedPlant.category
+    exposition.value = selectedPlant.exposition
+    watering.value = selectedPlant.watering
+    quantity.value = selectedPlant.quantity
+    price.value = selectedPlant.price
+    image.value = selectedPlant.image
+    
+    clearInterval
+    
+}
+
+
+/*
+
+"id": "plt-001",
+      "name": "Menthe Verte",
+      "scientificName": "Mentha spicata",
+      "category": "Aromatique",
+      "exposition": "Mi-ombre",
+      "watering": "Fréquent",
+      "quantity": 46,
+      "price": 15,
+      "image":
+
+*/
