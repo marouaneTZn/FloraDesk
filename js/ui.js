@@ -149,7 +149,30 @@ export function renderPlants(plants){
     
     plantModal.classList.remove("hidden");
     plantModal.classList.add("flex");
+
+    saveChanges(selectedPlant, plantName.value, scientificName.value, category.value, exposition.value, watering.value, quantity.value, price.value, image.value)
 }
+
+function saveChanges(plants, plantName, scientificName, category, exposition, watering, quantity, price, image){
+    e.preventDefault()
+
+    const selectedPlant = plants.find(
+        plant => plant.id === selectedPlantId
+    )
+    
+    selectedPlant.name = plantName
+    selectedPlant.scientificName = scientificName
+    selectedPlant.category = category
+    selectedPlant.exposition = exposition
+    selectedPlant.watering = watering
+    selectedPlant.quantity = quantity
+    selectedPlant.price = price
+    selectedPlant.image = image
+
+
+}
+
+
 
 
 /*
