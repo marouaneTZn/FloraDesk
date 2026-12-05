@@ -112,12 +112,10 @@ export function renderPlants(plants){
         
         const btn1 = document.createElement('button')
         btn1.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
-        btn1.textContent = "Edit"
-
+        btn1.textContent = "Edit"  
         const btn2 = document.createElement('button')
         btn2.classList.add("flex-1", "border", "border-green-700", "text-green-700", "py-2", "rounded-lg")
         btn2.textContent = "Delete"
-        btn1.dataset.id = plant.id
 
         div2.append(btn1, btn2)
 
