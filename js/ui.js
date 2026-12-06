@@ -134,6 +134,9 @@ export function renderPlants(plants){
  function editPlant(id, plants){
     selectedPlantId = id
     
+
+console.log("After assignment:", selectedPlantId)
+    
     const selectedPlant = plants.find(plant => plant.id === id)
 
 
@@ -150,41 +153,39 @@ export function renderPlants(plants){
     plantModal.classList.remove("hidden");
     plantModal.classList.add("flex");
 
-    saveChanges(selectedPlant, plantName.value, scientificName.value, category.value, exposition.value, watering.value, quantity.value, price.value, image.value)
+    console.log("Editing plant ID:", id)
+
 }
 
-function saveChanges(plants, plantName, scientificName, category, exposition, watering, quantity, price, image){
-    e.preventDefault()
+
+
+export function saveChanges(plants, updatedPlant){
+    
+   
+  
 
     const selectedPlant = plants.find(
         plant => plant.id === selectedPlantId
     )
-    
-    selectedPlant.name = plantName
-    selectedPlant.scientificName = scientificName
-    selectedPlant.category = category
-    selectedPlant.exposition = exposition
-    selectedPlant.watering = watering
-    selectedPlant.quantity = quantity
-    selectedPlant.price = price
-    selectedPlant.image = image
 
+    if (!selectedPlant) return false
+    
+    selectedPlant.name = updatedPlant.name
+    selectedPlant.scientificName = updatedPlant.scientificName
+    selectedPlant.category = updatedPlant.category
+    selectedPlant.exposition = updatedPlant.exposition
+    selectedPlant.watering = updatedPlant.watering
+    selectedPlant.quantity = updatedPlant.quantity
+    selectedPlant.price = updatedPlant.price
+    selectedPlant.image = updatedPlant.image
+
+    selectedPlantId = null
+
+    return true
 
 }
 
 
 
 
-/*
 
-"id": "plt-001",
-      "name": "Menthe Verte",
-      "scientificName": "Mentha spicata",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Fréquent",
-      "quantity": 46,
-      "price": 15,
-      "image":
-
-*/
