@@ -122,6 +122,9 @@ export function renderPlants(plants){
         const btn2 = document.createElement('button')
         btn2.classList.add("flex-1", "border", "border-red-1000", "text-green-700", "py-2", "rounded-lg", "hover:bg-red-700", "hover:text-white", "rounded-lg", "transition") 
         btn2.textContent = "Delete"
+        btn2.addEventListener("click", () => {
+            deletePlant(plant.id, plants)
+        })
 
         div2.append(btn1, btn2)
 
@@ -132,11 +135,9 @@ export function renderPlants(plants){
 
 
  function editPlant(id, plants){
+    
     selectedPlantId = id
-    
 
-console.log("After assignment:", selectedPlantId)
-    
     const selectedPlant = plants.find(plant => plant.id === id)
 
 
@@ -182,7 +183,15 @@ export function saveChanges(plants, updatedPlant){
     selectedPlantId = null
 
     return true
+}
 
+
+function deletePlant(id, plants){
+    const index = plants.findIndex(plant => plant.id === id)
+
+    if(index !== -1){
+        plants.splice(index, 1)
+    }
 }
 
 
