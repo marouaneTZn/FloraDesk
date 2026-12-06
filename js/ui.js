@@ -110,12 +110,40 @@ export function renderPlants(plants){
         const span2 = document.createElement('span')
         span2.textContent = "Stock:  " + plant.quantity
         span2.classList.add("text-sm")
+        
+        const warningBadge = document.createElement('p')
+        if(plant.quantity > 5){
+            warningBadge.classList.add(
+                                        "text-sm",
+                                        "bg-green-100",
+                                        "text-green-700",
+                                        "px-3",
+                                        "py-1",
+                                        "rounded-full",
+                                        "font-medium"
+                                    )
+            warningBadge.textContent = "Stock available"
+            
+        }
+        else{
+
+            warningBadge.classList.add(
+                                        "text-sm",
+                                        "bg-red-100",
+                                        "text-red-700",
+                                        "px-3",
+                                        "py-1",
+                                        "rounded-full",
+                                        "font-medium"
+                                    )
+            warningBadge.textContent = "Critical stock"
+        }
 
         const span3 = document.createElement('span')
         span3.textContent = "price: " + plant.price
         span3.classList.add('font-bold')
 
-        div1.append(span2, span3)
+        div1.append(span2, warningBadge, span3)
 
         const div2 = document.createElement('div')
         div2.classList.add("flex", "gap-2", "mt-4")
@@ -221,8 +249,4 @@ function deletePlant(id, plants){
     totalUnitss.textContent = calculateDashBoard(plants)[1]
     inventoryValue.textContent = `${calculateDashBoard(plants)[2]} DH`
 }
-
-
-
-
 
