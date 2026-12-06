@@ -1,6 +1,23 @@
 
+
+
 export function calculateDashBoard(plants){
-    const items = plants.length - 1
+    const items = plants.length
     
-    return items
-} 
+    const totalUnits = plants.reduce((total, plant) => {
+        return total + plant.quantity
+    }, 0)
+
+    
+
+    const totalStockValue = plants.reduce((total, plant) => {
+        return total + plant.price
+    }, 0)
+
+    return [
+        items,
+        totalUnits,
+        totalStockValue
+    ]
+}
+
