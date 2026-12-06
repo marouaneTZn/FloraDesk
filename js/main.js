@@ -1,5 +1,6 @@
 import {request} from './plantsService.js'
-import {renderPlants, getPlantFormData} from './ui.js'
+import {calculateDashBoard} from './dashboard.js'
+import {renderPlants, getPlantFormData, saveChanges} from './ui.js'
 const cardsContainer = document.getElementById('plants_container')
 
 
@@ -10,18 +11,24 @@ const data = await request();
 
 plantForm.addEventListener('submit', (event) => {
     event.preventDefault()
-    
+
     const newPlant = getPlantFormData()
-    if(!newPlant){
+
+    if (!newPlant) {
         return
     }
-    cardsContainer.innerHTML = "";
-    data.plants.push(newPlant)
+
+    const isUpdated = saveChanges(data.plants, newPlant)
+
+    if (!isUpdated) {
+        data.plants.push(newPlant)
+    }
+
+    cardsContainer.innerHTML = ""
     renderPlants(data.plants)
-    plantForm.reset();
 
-
-    
-});
+    plantForm.reset()
+})
 
 renderPlants(data.plants)
+
