@@ -1,6 +1,9 @@
 import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
 import {calculateDashBoard} from './dashboard.js'
 
+
+
+
 const itemsNumber = document.getElementById("itemsNumber")
 const totalUnitss = document.getElementById("totalUnitss")
 const inventoryValue = document.getElementById("inventoryValue")
@@ -137,10 +140,12 @@ export function renderPlants(plants){
         card.append(image, span, h3, p, div1, div2)
         cardsContainer.appendChild(card)
 
-        itemsNumber.textContent = calculateDashBoard(plants)[0]
-        totalUnitss.textContent = calculateDashBoard(plants)[1]
-        inventoryValue.textContent = `${calculateDashBoard(plants)[2]} DH`
     })
+    
+
+    itemsNumber.textContent = calculateDashBoard(plants)[0]
+    totalUnitss.textContent = calculateDashBoard(plants)[1]
+    inventoryValue.textContent = `${calculateDashBoard(plants)[2]} DH`
 }
 
 
@@ -164,8 +169,8 @@ export function renderPlants(plants){
     plantModal.classList.remove("hidden");
     plantModal.classList.add("flex");
 
-    console.log("Editing plant ID:", id)
-
+    
+    
 }
 
 

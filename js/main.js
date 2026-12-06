@@ -31,5 +31,4 @@ plantForm.addEventListener('submit', (event) => {
 })
 
 renderPlants(data.plants)
-calculateDashBoard(data.plants)
 

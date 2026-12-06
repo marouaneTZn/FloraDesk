@@ -11,7 +11,7 @@ export function calculateDashBoard(plants){
     
 
     const totalStockValue = plants.reduce((total, plant) => {
-        return total + plant.price
+        return total + (plant.price * plant.quantity)
     }, 0)
 
     return [
