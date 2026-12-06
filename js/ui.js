@@ -1,6 +1,7 @@
 import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
 
 
+
 const cardsContainer = document.getElementById('plants_container')
 const addPlantBtn = document.getElementById('open_plant_modal')
 const plantModal = document.getElementById('plant_modal')
@@ -187,11 +188,21 @@ export function saveChanges(plants, updatedPlant){
 
 
 function deletePlant(id, plants){
+
+    const isConfirmed = confirm("Are you sure you want to delete this item?")
+
+    if(!isConfirmed){
+        return
+    }
+
     const index = plants.findIndex(plant => plant.id === id)
 
     if(index !== -1){
         plants.splice(index, 1)
     }
+
+    cardsContainer.innerHTML = ""
+    renderPlants(plants)
 }
 
 

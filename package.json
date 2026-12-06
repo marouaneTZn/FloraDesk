@@ -20,6 +20,7 @@
   "homepage": "https://github.com/marouaneTZn/FloraDesk#readme",
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "sweetalert2": "^11.26.26",
     "tailwindcss": "^4.3.5"
   }
 }
