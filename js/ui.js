@@ -1,4 +1,7 @@
 import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
+import {calculateDashBoard} from './dashboard.js'
+
+const itemsNumber = document.getElementById("itemsNumber")
 
 
 
@@ -203,6 +206,7 @@ function deletePlant(id, plants){
 
     cardsContainer.innerHTML = ""
     renderPlants(plants)
+    itemsNumber.textContent = calculateDashBoard(plants)
 }
 
 

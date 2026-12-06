@@ -1,4 +1,5 @@
 import {request} from './plantsService.js'
+import {calculateDashBoard} from './dashboard.js'
 import {renderPlants, getPlantFormData, saveChanges} from './ui.js'
 const cardsContainer = document.getElementById('plants_container')
 
@@ -30,4 +31,5 @@ plantForm.addEventListener('submit', (event) => {
 })
 
 renderPlants(data.plants)
+calculateDashBoard(data.plants)
 
