@@ -48,8 +48,8 @@ addPlantBtn.addEventListener('click', () => {
 
 export function showWeatherInfos(weatherInfos) {
     Temperature.textContent = `${weatherInfos[0]}°`;
-    windSpeed.textContent = `${weatherInfos[2]} km/h`;
-    precipitation.textContent = `${weatherInfos[1]} mm`;
+    windSpeed.textContent = `${weatherInfos[1]} km/h`;
+    precipitation.textContent = `${weatherInfos[2]} mm`;
 }
 
 
