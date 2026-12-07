@@ -1,7 +1,9 @@
 import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
 import {calculateDashBoard} from './dashboard.js'
 
-
+const Temperature =document.getElementById('theTemperature')
+const windSpeed =document.getElementById('theWindSpeed')
+const precipitation =document.getElementById('thePrecipitation')
 
 
 const itemsNumber = document.getElementById("itemsNumber")
@@ -40,6 +42,18 @@ addPlantBtn.addEventListener('click', () => {
 
 
 })
+
+
+
+
+export function showWeatherInfos(weatherInfos) {
+    Temperature.textContent = `${weatherInfos[0]}°`;
+    windSpeed.textContent = `${weatherInfos[2]} km/h`;
+    precipitation.textContent = `${weatherInfos[1]} mm`;
+}
+
+
+
 
 export function getPlantFormData(){
 

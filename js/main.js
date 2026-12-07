@@ -1,13 +1,22 @@
 import {request} from './plantsService.js'
-import {calculateDashBoard} from './dashboard.js'
-import {renderPlants, getPlantFormData, saveChanges} from './ui.js'
+import {renderPlants, getPlantFormData, saveChanges, showWeatherInfos} from './ui.js'
+import {getWeather, getCityCoordinates} from './weatherService.js'
+
 const cardsContainer = document.getElementById('plants_container')
 
 
 const plantForm = document.getElementById('plant_form');
 
+const cityValue = document.getElementById("cityValues")
+
+
+
 
 const data = await request();
+
+
+
+
 
 plantForm.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -32,3 +41,21 @@ plantForm.addEventListener('submit', (event) => {
 
 renderPlants(data.plants)
 
+async function updateWeather() {
+    const cityInfos = await getCityCoordinates(cityValue.value)
+
+    if (!cityInfos) return
+
+    const latitude = cityInfos.results[0].latitude
+    const longitude = cityInfos.results[0].longitude
+
+    const weatherInfos = await getWeather(latitude, longitude)
+
+    if (weatherInfos) {
+        showWeatherInfos(weatherInfos)
+    }
+}
+
+
+
+cityValue.addEventListener("change", updateWeather)
