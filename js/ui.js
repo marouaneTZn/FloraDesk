@@ -47,11 +47,28 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 
+export function sortPlants(plants, sortType){
+    if(sortType === ""){
+
+    }
+}
+
+export function filterPlantsByCategory(plants, category){
+    
+    if(category === "All Categories"){
+        return plants;
+    }
+    
+    return plants.filter(plant => {
+        return plant.category === category 
+    })
+}
+
 
 export function searchPlants(plants, searchTerm){
 
     return plants.filter(plant => {
-       return plant.name.toLowerCase().includes(searchTerm)
+       return plant.name.toLowerCase().includes(searchTerm.toLowerCase())
     })
 }
 
@@ -108,7 +125,7 @@ export function renderPlants(plants){
     
     plants.forEach((plant) => {
         const card = document.createElement('article')
-        card.classList.add("bg-white", "p-2", "border", "hover:scale-105", "border-gray-200", "transition", "shadow-xl", "rounded-xl", "overflow-hidden","hover:scale-110")
+        card.classList.add("theCard", "bg-white", "p-2", "border", "hover:scale-105", "border-gray-200", "transition", "shadow-xl", "rounded-xl", "overflow-hidden","hover:scale-110")
 
 
         const image = document.createElement('img')
