@@ -1,6 +1,9 @@
 import {nameValidation, quantityValidation, priceValidation, imageValidation} from './validation.js'
 import {calculateDashBoard} from './dashboard.js'
 
+
+
+
 const Temperature =document.getElementById('theTemperature')
 const windSpeed =document.getElementById('theWindSpeed')
 const precipitation =document.getElementById('thePrecipitation')
@@ -44,6 +47,13 @@ addPlantBtn.addEventListener('click', () => {
 })
 
 
+
+export function searchPlants(plants, searchTerm){
+
+    return plants.filter(plant => {
+       return plant.name.toLowerCase().includes(searchTerm)
+    })
+}
 
 
 export function showWeatherInfos(weatherInfos) {

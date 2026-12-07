@@ -1,6 +1,9 @@
 import {request} from './plantsService.js'
-import {renderPlants, getPlantFormData, saveChanges, showWeatherInfos} from './ui.js'
+import {renderPlants, getPlantFormData, saveChanges, showWeatherInfos, searchPlants} from './ui.js'
 import {getWeather, getCityCoordinates} from './weatherService.js'
+
+const searchInput = document.getElementById("search_input")
+
 
 const cardsContainer = document.getElementById('plants_container')
 
@@ -15,6 +18,13 @@ const cityValue = document.getElementById("cityValues")
 const data = await request();
 
 
+searchInput.addEventListener("input", () => {
+    const filteredPlants = searchPlants(data.plants, searchInput.value.toLowerCase())
+    console.log(filteredPlants)
+
+    cardsContainer.innerHTML = ""
+    renderPlants(filteredPlants)
+})
 
 
 
