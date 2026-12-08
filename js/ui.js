@@ -48,9 +48,32 @@ addPlantBtn.addEventListener('click', () => {
 
 
 export function sortPlants(plants, sortType){
-    if(sortType === ""){
-
+    
+    
+    if(sortType === "A-Z"){
+        const sorted = plants.sort((a, b) => a.name.localeCompare(b.name))
+        return sorted
     }
+    else if(sortType === "Z-A"){
+        const sorted = plants.sort((a, b) => b.name.localeCompare(a.name))
+        return sorted
+    }
+    else if(sortType === "Price (Low to High)"){
+        const sorted = plants.sort((a, b) => a.price - b.price)
+        return sorted
+    }
+    else if(sortType === "High to Low"){
+        const sorted = plants.sort((a, b) => b.price - a.price)
+        return sorted
+    }
+    else if(sortType === "Stock Quantity"){
+        const sorted = plants.sort((a, b) => a.quantity - b.quantity)
+        return sorted
+    }
+    else{
+        return plants
+    }
+
 }
 
 export function filterPlantsByCategory(plants, category){
