@@ -4,6 +4,11 @@ import {calculateDashBoard} from './dashboard.js'
 
 
 
+const Temperature =document.getElementById('theTemperature')
+const windSpeed =document.getElementById('theWindSpeed')
+const precipitation =document.getElementById('thePrecipitation')
+
+
 const itemsNumber = document.getElementById("itemsNumber")
 const totalUnitss = document.getElementById("totalUnitss")
 const inventoryValue = document.getElementById("inventoryValue")
@@ -40,6 +45,65 @@ addPlantBtn.addEventListener('click', () => {
 
 
 })
+
+
+export function sortPlants(plants, sortType){
+    
+    
+    if(sortType === "A-Z"){
+        const sorted = plants.sort((a, b) => a.name.localeCompare(b.name))
+        return sorted
+    }
+    else if(sortType === "Z-A"){
+        const sorted = plants.sort((a, b) => b.name.localeCompare(a.name))
+        return sorted
+    }
+    else if(sortType === "Price (Low to High)"){
+        const sorted = plants.sort((a, b) => a.price - b.price)
+        return sorted
+    }
+    else if(sortType === "High to Low"){
+        const sorted = plants.sort((a, b) => b.price - a.price)
+        return sorted
+    }
+    else if(sortType === "Stock Quantity"){
+        const sorted = plants.sort((a, b) => a.quantity - b.quantity)
+        return sorted
+    }
+    else{
+        return plants
+    }
+
+}
+
+export function filterPlantsByCategory(plants, category){
+    
+    if(category === "All Categories"){
+        return plants;
+    }
+    
+    return plants.filter(plant => {
+        return plant.category === category 
+    })
+}
+
+
+export function searchPlants(plants, searchTerm){
+
+    return plants.filter(plant => {
+       return plant.name.toLowerCase().includes(searchTerm.toLowerCase())
+    })
+}
+
+
+export function showWeatherInfos(weatherInfos) {
+    Temperature.textContent = `${weatherInfos[0]}°`;
+    windSpeed.textContent = `${weatherInfos[1]} km/h`;
+    precipitation.textContent = `${weatherInfos[2]} mm`;
+}
+
+
+
 
 export function getPlantFormData(){
 
@@ -84,7 +148,7 @@ export function renderPlants(plants){
     
     plants.forEach((plant) => {
         const card = document.createElement('article')
-        card.classList.add("bg-white", "p-2", "border", "hover:scale-105", "border-gray-200", "transition", "shadow-xl", "rounded-xl", "overflow-hidden","hover:scale-110")
+        card.classList.add("theCard", "bg-white", "p-2", "border", "hover:scale-105", "border-gray-200", "transition", "shadow-xl", "rounded-xl", "overflow-hidden","hover:scale-110")
 
 
         const image = document.createElement('img')
